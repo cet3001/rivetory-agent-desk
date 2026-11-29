@@ -7,7 +7,7 @@
 //
 // API shape (Cal.com API v2, documented; verify live when the key lands):
 //   GET https://api.cal.com/v2/slots/available?eventTypeId=&startTime=&endTime=
-//   headers: Authorization: Bearer <key>, cal-api-version: 2024-09-04
+//   headers: Authorization: Bearer <key>, cal-api-version: 2024-08-13
 //   response: { status:'success', data: { slots: { 'YYYY-MM-DD': [{ time }] } } }
 // The response shape varies by version, so this handler normalizes the
 // three shapes seen in the docs: data.slots as an object keyed by date,
@@ -57,7 +57,7 @@ export async function onRequestGet({ request, env }) {
   let res;
   try {
     res = await fetch(`https://api.cal.com/v2/slots/available?${qs}`, {
-      headers: { Authorization: `Bearer ${env.CALCOM_API_KEY}`, 'cal-api-version': '2024-09-04' },
+      headers: { Authorization: `Bearer ${env.CALCOM_API_KEY}`, 'cal-api-version': '2024-08-13' },
     });
   } catch {
     return json(502, { ok: false, error: 'cal_unreachable' });
