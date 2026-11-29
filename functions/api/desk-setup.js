@@ -19,6 +19,30 @@ function json(status, body) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
+// A KV record that says live is only trusted if the ops server agrees.
+// A desk paused or torn down server-side must not keep showing as live,
+// and the pilot must be able to save again and provision a fresh desk.
+// Fail open (trust the record) if the ops server cannot be reached.
+async function syncLiveState(env, pilotId, record) {
+  if (record.status !== 'live' || !record.slug) return record;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(OPS_BASE + '/desk/status/' + record.slug, { signal: ctrl.signal });
+    clearTimeout(t);
+    if (!res.ok) return record;
+    const data = await res.json();
+    if (data.live === false) {
+      record.status = 'intake';
+      record.deskNumber = null;
+      record.assistantId = null;
+      record.liveAt = null;
+      await env.PILOTS.put('pilot:' + pilotId, JSON.stringify(record));
+    }
+  } catch { /* trust the record when the ops server cannot be reached */ }
+  return record;
+}
+
 async function getCaps() {
   try {
     const ctrl = new AbortController();
@@ -35,6 +59,7 @@ export async function onRequestGet({ request, env }) {
   if (!env.PILOTS) return json(500, { ok: false, error: 'pilots_store_not_configured' });
   const record = await env.PILOTS.get('pilot:' + pilotId, 'json');
   if (!record) return json(404, { ok: false, error: 'pilot_not_found' });
+  await syncLiveState(env, pilotId, record);
   const caps = await getCaps();
   return json(200, { ok: true, pilot: record, caps, voices: VOICES });
 }
@@ -46,6 +71,7 @@ export async function onRequestPost({ request, env }) {
   const pilotId = String(body.pilotId || '').trim();
   const record = await env.PILOTS.get('pilot:' + pilotId, 'json');
   if (!record) return json(404, { ok: false, error: 'pilot_not_found' });
+  await syncLiveState(env, pilotId, record);
   if (record.status === 'live') {
     return json(200, { ok: true, status: 'live', deskNumber: record.deskNumber, assistantId: record.assistantId, slug: record.slug, plan: record.plan });
   }
