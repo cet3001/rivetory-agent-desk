@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start a pilot | Rivetory Agent Desk</title>
-<meta name="description" content="Start a free 14-day Rivetory pilot. Book a 30-minute setup call, we set up the desk for you, and it starts answering your after-hours calls.">
+<meta name="description" content="Start a free 14-day Rivetory pilot in two minutes. No call needed, no card, no account. You keep your number.">
 <link rel="canonical" href="https://rivetory.com/start-a-pilot">
 <meta property="og:title" content="Start a pilot | Rivetory Agent Desk">
-<meta property="og:description" content="Book a 30-minute setup call and start a free 14-day pilot. The desk starts answering your after-hours calls.">
+<meta property="og:description" content="Start a free 14-day Rivetory pilot in two minutes. No call needed, no card, no account. You keep your number.">
 <meta property="og:url" content="https://rivetory.com/start-a-pilot">
 <meta property="og:image" content="https://rivetory.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="Rivetory Agent Desk. Never lose a job to a missed call.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start a pilot | Rivetory Agent Desk">
-<meta name="twitter:description" content="Book a 30-minute setup call and start a free 14-day pilot. The desk starts answering your after-hours calls.">
+<meta name="twitter:description" content="Start a free 14-day Rivetory pilot in two minutes. No call needed, no card, no account. You keep your number.">
 <meta name="twitter:image" content="https://rivetory.com/og.png">
 <meta name="twitter:image:alt" content="Rivetory Agent Desk. Never lose a job to a missed call.">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://rivetory.com/start-a-pilot","name":"Start a pilot | Rivetory Agent Desk","description":"Start a free 14-day Rivetory pilot. Book a 30-minute setup call, we set up the desk for you, and it starts answering your after-hours calls.","isPartOf":{"@type":"WebSite","name":"Rivetory Agent Desk","url":"https://rivetory.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://rivetory.com/start-a-pilot","name":"Start a pilot | Rivetory Agent Desk","description":"Start a free 14-day Rivetory pilot in two minutes. No call needed, no card, no account. You keep your number.","isPartOf":{"@type":"WebSite","name":"Rivetory Agent Desk","url":"https://rivetory.com/"}}</script>
 </head>
 <body>
 
@@ -48,8 +48,8 @@
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow"><span class="dot">&#9679;</span>&nbsp; Start a pilot</p>
-      <h1>Fourteen days free. Thirty minutes to set up.</h1>
-      <p class="lede">Book a setup call. We build your fact sheet, connect your line and test the desk with you on the call. Then it starts answering.</p>
+      <h1>Start tonight. No call needed.</h1>
+      <p class="lede">Fill in the form and we will build your desk and have it answering within one business day. Fourteen days free. No card, no account to create. One missed call can be a job worth thousands, and the pilot costs you nothing to find out what yours has been missing.</p>
     </div>
   </section>
 
@@ -57,34 +57,93 @@
     <div class="wrap">
       <div class="split">
         <div>
-          <ol class="steps" style="grid-template-columns: 1fr;">
-            <li class="step">
-              <p class="step-num">Step 1</p>
-              <h3>Book the setup call.</h3>
-              <p>Thirty minutes, by phone or video. Bring your service area, your hours and your on-call tech's number. We handle the rest.</p>
-            </li>
-            <li class="step">
-              <p class="step-num">Step 2</p>
-              <h3>We build your fact sheet.</h3>
-              <p>Services, area, hours, emergency rules, response time. One sheet feeds the desk and your public facts page.</p>
-            </li>
-            <li class="step">
-              <p class="step-num">Step 3</p>
-              <h3>The pilot starts.</h3>
-              <p>Fourteen days with the full desk and daily summaries. After that you pick Core or Pro, or you stop and owe nothing.</p>
-            </li>
-          </ol>
+          <div class="form-card">
+            <h2 style="font-size: 24px;">Start my free pilot</h2>
+            <p>Two minutes. We build everything from what you send.</p>
+            <form id="pilot-form" novalidate>
+              <p class="form-error" id="pilot-error" role="alert" hidden></p>
+              <div class="field">
+                <label for="pf-company">Company name</label>
+                <input id="pf-company" name="company" type="text" autocomplete="organization" required>
+                <p class="field-error" id="err-company" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pf-name">Your name</label>
+                <input id="pf-name" name="name" type="text" autocomplete="name" required>
+                <p class="field-error" id="err-name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pf-mobile">Mobile number</label>
+                <input id="pf-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="(208) 555-0100" required>
+                <p class="field-hint">We text you here the moment your desk is live.</p>
+                <p class="field-error" id="err-mobile" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pf-email">Email</label>
+                <input id="pf-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@yourcompany.com" required>
+                <p class="field-error" id="err-email" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pf-area">Service area and towns you cover</label>
+                <input id="pf-area" name="area" type="text" autocomplete="off" placeholder="Boise, Meridian, Nampa" required>
+                <p class="field-error" id="err-area" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pf-tech-name">On-call tech&rsquo;s name</label>
+                <input id="pf-tech-name" name="techName" type="text" autocomplete="off" required>
+                <p class="field-error" id="err-techName" hidden></p>
+              </div>
+              <div class="field">
+                <label for="pf-tech-number">On-call tech&rsquo;s number</label>
+                <input id="pf-tech-number" name="techNumber" type="tel" autocomplete="off" inputmode="tel" placeholder="(208) 555-0100" required>
+                <p class="field-hint">Emergencies go straight to this number.</p>
+                <p class="field-error" id="err-techNumber" hidden></p>
+              </div>
+              <fieldset class="field radio-field">
+                <legend>How should jobs be booked?</legend>
+                <div class="radio-pills">
+                  <label class="radio-pill"><input type="radio" name="booking" value="visit" required> A visit time</label>
+                  <label class="radio-pill"><input type="radio" name="booking" value="callback"> A callback window</label>
+                  <label class="radio-pill"><input type="radio" name="booking" value="both"> Both</label>
+                </div>
+                <p class="field-error" id="err-booking" hidden></p>
+              </fieldset>
+              <div class="field honeypot" aria-hidden="true">
+                <label for="pf-website">Website</label>
+                <input id="pf-website" name="website" type="text" autocomplete="off" tabindex="-1">
+              </div>
+              <button class="btn btn-amber btn-block" type="submit" id="pilot-submit">Start my free pilot &rarr;</button>
+              <p class="form-note">No card is needed to start. We only use these details to set up your pilot and to contact you about it.</p>
+            </form>
+            <div id="pilot-success" hidden>
+              <h2 style="font-size: 24px;">Your pilot request is in.</h2>
+              <p>We will have your desk ready within one business day and text you the moment it is live.</p>
+              <div id="slot-offer" hidden>
+                <hr style="border: 0; border-top: 1px solid var(--line); margin: 24px 0;">
+                <p style="margin-bottom: 8px;"><strong>Want a setup call too?</strong></p>
+                <p>Pick one of the next open times. It is optional, and the pilot starts either way.</p>
+                <div class="slot-list" id="slot-list"></div>
+                <p class="field-error" id="slot-error" hidden></p>
+                <p id="slot-booked" hidden></p>
+              </div>
+              <p id="slot-fallback" hidden>Want a setup call too? <a href="#book-a-call">Pick a time below</a>. It is optional, and the pilot starts either way.</p>
+            </div>
+          </div>
         </div>
         <div>
+          <div class="form-card" style="margin-bottom: 24px;">
+            <h2 style="font-size: 24px;">Your number stays yours.</h2>
+            <p>You keep your number. Nothing changes for your customers. Calls forward to the desk only when you set it: after hours, or all the time, your choice. Turning it off takes a minute, and your customers never notice a change.</p>
+          </div>
           <div class="form-card">
-            <h2 style="font-size: 24px;">Book your setup call</h2>
-            <p>Pick a time that works. The call is 30 minutes and the pilot starts right after.</p>
-            <a class="btn btn-amber btn-block" href="https://cal.com/calvin-thurman-y4ifok/intro">Book on Cal.com &rarr;</a>
-            <p class="form-note">You will pick a time on the booking page and get a confirmation by email. No card is needed to start the pilot.</p>
-            <hr style="border: 0; border-top: 1px solid var(--line); margin: 24px 0;">
-            <p style="margin-bottom: 8px;"><strong>Prefer to talk first?</strong></p>
-            <p style="margin-bottom: 6px;">Call the demo line: <a href="tel:+12085100776">(208) 510-0776</a></p>
-            <p style="margin-bottom: 0;">Email: <a href="mailto:services@rivetory.com">services@rivetory.com</a></p>
+            <h2 style="font-size: 24px;">What happens next</h2>
+            <ol class="next-steps">
+              <li><strong>Form, 2 minutes.</strong> You send the seven details above.</li>
+              <li><strong>Desk built, within one business day.</strong> We build your fact sheet from what you sent.</li>
+              <li><strong>You test it.</strong> Call your own number and hear the desk answer as your company.</li>
+              <li><strong>Pilot runs, 14 days.</strong> The full desk, with daily summaries.</li>
+              <li><strong>You decide.</strong> Pick Core at $297 a month or Pro at $497 a month, or stop and owe nothing.</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -95,16 +154,31 @@
     <div class="wrap narrow">
       <div class="section-head">
         <p class="eyebrow"><span class="dot">&#9679;</span>&nbsp; What we need from you</p>
-        <h2>Five things, and the call is done.</h2>
+        <h2>Five things, and the form is done.</h2>
       </div>
       <ul class="check-list">
         <li>Your service area and the towns you cover</li>
         <li>Your hours and your after-hours rule</li>
-        <li>Your on-call tech's name and number</li>
+        <li>Your on-call tech&rsquo;s name and number</li>
         <li>How you want jobs booked: a visit time, a callback window, or both</li>
         <li>Where summaries should go: your mobile number and email</li>
       </ul>
-      <p style="margin-top: 24px;">That is the whole setup. If you are not sure about any of it, we decide it together on the call.</p>
+      <p style="margin-top: 24px;">That is the whole setup. Two minutes, and your desk is being built.</p>
+    </div>
+  </section>
+
+  <section class="section" id="book-a-call">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow"><span class="dot">&#9679;</span>&nbsp; Prefer to talk first?</p>
+        <h2>Book a setup call instead.</h2>
+        <p>Pick a time below. The call is 30 minutes and the pilot starts right after. No card is needed to start the pilot.</p>
+      </div>
+      <div class="cal-embed-wrap" id="cal-embed"></div>
+      <p class="form-note" style="text-align: center;">You will pick a time on the booking page and get a confirmation by email.</p>
+      <hr style="border: 0; border-top: 1px solid var(--line); margin: 32px 0;">
+      <p style="text-align: center; margin-bottom: 6px;">Call the demo line: <a href="tel:+12085100776">(208) 510-0776</a></p>
+      <p style="text-align: center; margin-bottom: 0;">Email: <a href="mailto:services@rivetory.com">services@rivetory.com</a></p>
     </div>
   </section>
 </main>
@@ -147,6 +221,7 @@
   </div>
 </footer>
 
+<script type="text/javascript" src="https://app.cal.com/embed/embed.js" async></script>
 <script src="/assets/js/site.js"></script>
 </body>
 </html>
