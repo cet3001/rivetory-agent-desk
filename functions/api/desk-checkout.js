@@ -26,9 +26,9 @@ export async function onRequestPost({ request, env }) {
     const t = setTimeout(() => ctrl.abort(), 15000);
     res = await fetch(OPS_BASE + '/desk/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, pilotId, plan, ownerEmail: record.email, company: record.company }), signal: ctrl.signal });
     clearTimeout(t);
-  } catch { return json(502, { ok: false, error: 'checkout_timeout' }); }
+  } catch { return json(500, { ok: false, error: 'checkout_timeout' }); }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) return json(502, { ok: false, error: 'checkout_failed', detail: data.error || 'checkout failed' });
+  if (!res.ok || !data.ok) return json(500, { ok: false, error: 'checkout_failed', detail: data.error || 'checkout failed' });
   record.stripeSessionId = data.sessionId;
   await env.PILOTS.put('pilot:' + pilotId, JSON.stringify(record));
   return json(200, { ok: true, checkoutUrl: data.checkoutUrl, sessionId: data.sessionId });

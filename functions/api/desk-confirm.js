@@ -25,9 +25,9 @@ export async function onRequestGet({ request, env }) {
     const t = setTimeout(() => ctrl.abort(), 15000);
     res = await fetch(OPS_BASE + '/desk/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, pilotId, sessionId }), signal: ctrl.signal });
     clearTimeout(t);
-  } catch { return json(502, { ok: false, error: 'confirm_timeout' }); }
+  } catch { return json(500, { ok: false, error: 'confirm_timeout' }); }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.ok) return json(502, { ok: false, error: 'confirm_failed', detail: data.error || 'confirm failed' });
+  if (!res.ok || !data.ok) return json(500, { ok: false, error: 'confirm_failed', detail: data.error || 'confirm failed' });
   if (data.paid) {
     record.paid = true;
     record.plan = data.plan || record.plan;

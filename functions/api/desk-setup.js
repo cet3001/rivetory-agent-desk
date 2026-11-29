@@ -78,7 +78,7 @@ export async function onRequestPost({ request, env }) {
 
   if (plan === 'free') {
     const caps = await getCaps();
-    if (!caps) return json(502, { ok: false, error: 'caps_unavailable' });
+    if (!caps) return json(500, { ok: false, error: 'caps_unavailable' });
     if (caps.freeSlotsRemaining <= 0) {
       record.status = 'waitlist';
       record.waitlistAt = new Date().toISOString();
@@ -111,13 +111,13 @@ export async function onRequestPost({ request, env }) {
     });
     clearTimeout(t);
   } catch {
-    return json(502, { ok: false, error: 'provision_timeout', detail: 'The desk is still being built. Save again in a minute.' });
+    return json(500, { ok: false, error: 'provision_timeout', detail: 'The desk is still being built. Save again in a minute.' });
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) {
     record.status = 'intake';
     await env.PILOTS.put('pilot:' + pilotId, JSON.stringify(record));
-    return json(502, { ok: false, error: 'provision_failed', detail: data.error || 'provisioning failed' });
+    return json(500, { ok: false, error: 'provision_failed', detail: data.error || 'provisioning failed' });
   }
   record.status = 'live';
   record.assistantId = data.assistantId;
