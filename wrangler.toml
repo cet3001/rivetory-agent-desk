@@ -1,0 +1,4 @@
+# Rivetory Agent Desk (Cloudflare Pages). KV holds pilot intake + setup state.
+[[kv_namespaces]]
+binding = "PILOTS"
+id = "9faddbb715bc4013898562e67ce6d0d3"

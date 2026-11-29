@@ -50,6 +50,11 @@
     ? crypto.randomUUID()
     : 'rv-' + Date.now() + '-' + Math.random().toString(36).slice(2);
 
+  // One id per pilot request, shared by the intake store and the setup page.
+  var pilotId = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : 'rv-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+
   var submitBtn = document.getElementById('pilot-submit');
   var errorBox = document.getElementById('pilot-error');
   var fields = ['company', 'name', 'mobile', 'email', 'area', 'techName', 'techNumber', 'booking'];
@@ -171,6 +176,13 @@
     }
     submitBtn.disabled = true;
     submitBtn.textContent = 'Starting your pilot\u2026';
+    // Store the request for the setup page (best effort; the email send
+    // below is the source of truth, and this never blocks it).
+    fetch('/api/desk-intake', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pilotId: pilotId, company: v.company, name: v.name, mobile: v.mobile, email: v.email, area: v.area, techName: v.techName, techNumber: v.techNumber, booking: v.booking })
+    }).catch(function () { /* intake failure never blocks the pilot request */ });
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -182,6 +194,14 @@
       form.hidden = true;
       var success = document.getElementById('pilot-success');
       success.hidden = false;
+      var setupLink = document.getElementById('desk-setup-link');
+      var setupHref = document.getElementById('desk-setup-href');
+      var setupNote = document.getElementById('desk-setup-note');
+      if (setupLink && setupHref) {
+        setupHref.href = '/desk-setup?pilot=' + encodeURIComponent(pilotId);
+        setupLink.hidden = false;
+      }
+      if (setupNote) setupNote.hidden = false;
       success.scrollIntoView({ behavior: 'smooth', block: 'start' });
       offerSlots(v);
     }).catch(function () {
